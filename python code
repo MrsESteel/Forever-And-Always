@@ -1,0 +1,92 @@
+import csv
+from datetime import datetime
+
+EXPENSE_FILE = "wedding_expenses.csv"
+
+
+class WeddingExpense:
+    def __init__(self, amount, category, description, date):
+        self.amount = amount
+        self.category = category
+        self.description = description
+        self.date = date
+
+    def to_list(self):
+        return [self.amount, self.category, self.description, self.date]
+
+
+def add_expense():
+    try:
+        amount = float(input("Enter expense amount: $"))
+        category = input("Enter expense category (Venue, Catering, Dress, etc.): ")
+        description = input("Enter description: ")
+        date = input("Enter date (YYYY-MM-DD): ")
+
+        # Validate date format
+        datetime.strptime(date, "%Y-%m-%d")
+
+        expense = WeddingExpense(amount, category, description, date)
+        save_expense(expense)
+
+        print("\nWedding expense added successfully!\n")
+
+    except ValueError:
+        print("\nInvalid input. Please enter valid numbers and dates.\n")
+
+
+def save_expense(expense):
+    try:
+        with open(EXPENSE_FILE, mode="a", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(expense.to_list())
+    except IOError:
+        print("Error saving expense to file.")
+
+
+def load_expenses():
+    expenses = []
+    try:
+        with open(EXPENSE_FILE, mode="r") as file:
+            reader = csv.reader(file)
+            for row in reader:
+                expenses.append(row)
+    except FileNotFoundError:
+        # File does not exist yet — no expenses added
+        pass
+    return expenses
+
+
+def view_budget_summary():
+    expenses = load_expenses()
+    total = 0.0
+
+    for expense in expenses:
+        total += float(expense[0])
+
+    print("\n==============================")
+    print(f"Total Wedding Expenses: ${total:.2f}")
+    print("==============================\n")
+
+
+def main():
+    while True:
+        print("Wedding Planning & Budget Manager")
+        print("1. Add Wedding Expense")
+        print("2. View Budget Summary")
+        print("3. Exit")
+
+        choice = input("Select an option (1-3): ")
+
+        if choice == "1":
+            add_expense()
+        elif choice == "2":
+            view_budget_summary()
+        elif choice == "3":
+            print("\nHappy planning and congratulations! 💍")
+            break
+        else:
+            print("\nInvalid selection. Please try again.\n")
+
+
+if __name__ == "__main__":
+    main()
