@@ -2,10 +2,10 @@
 Budget Planning
 # Wedding Planning & Budget Management Application
 
-#### Video Demo: 
+#### Video Demo: https://youtu.be/yywVT_dVW5Y
 ## Description
 
-The Wedding Planning & Budget Management Application is a Python-based program designed to help users organize and manage financial aspects of wedding planning. Weddings often involve multiple expenses across different categories such as venues, catering, attire, decorations, and photography. Without proper tracking, it can be easy to lose sight of overall spending. This application provides a simple and effective way to record expenses, store them for future use, and view a summary of total wedding costs.
+The Forever & Always Budget & Planning  is a Python-based program designed to help users organize and manage financial aspects of wedding planning. Weddings often involve multiple expenses across different categories such as venues, catering, attire, decorations, and photography. Without proper tracking, it can be easy to lose sight of overall spending. This application provides a simple and effective way to record expenses, store them for future use, and view a summary of total wedding costs.
 
 The program is executed through a command-line interface and presents users with a menu-driven system. Users can add wedding expenses by entering the cost, category, description, and date of the expense. The application validates user input to ensure accuracy and prevents invalid data from being saved. All expense data is stored in a CSV file, allowing information to persist even after the program is closed. Users can also view a budget summary that calculates the total amount spent on the wedding so far.
 
